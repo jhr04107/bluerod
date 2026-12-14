@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>藍色釣魚竿 Bluerod｜期末報告</title>
+<meta name="description" content="一份關於藍色釣魚竿 Bluerod 的多媒體期末報告：訪談、攝影集、影像與音樂。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500&family=Noto+Sans+TC:wght@400;500;700&family=LXGW+WenKai+TC&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#DDE0DD; --mist:#BEC5C6; --cobalt:#47586E; --deep:#202B39; --abyss:#141C27; --tang:#B38B69;
+  --serif:"Noto Serif TC","Songti TC",serif; --sans:"Noto Sans TC","PingFang TC",sans-serif; --hand:"LXGW WenKai TC","Kaiti TC",cursive;
+}
+*{box-sizing:border-box;margin:0}
+body{font:400 1.0625rem/1.9 var(--sans);background:var(--paper);color:var(--deep);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--tang);outline-offset:3px}
+img{max-width:100%;display:block}
+
+/* 魚線與水深 */
+#line{position:fixed;left:0;top:0;width:60px;height:100vh;z-index:50;pointer-events:none}
+#line path{fill:none;stroke:var(--tang);stroke-width:1.5}
+#line circle{fill:var(--tang)}
+#depth{position:fixed;left:14px;bottom:16px;z-index:51;font:.8rem/1.3 var(--hand);color:var(--tang);writing-mode:vertical-rl;letter-spacing:.15em}
+
+section{position:relative;padding:min(14vw,9rem) 6vw min(14vw,9rem) max(64px,9vw)}
+.dark{color:var(--paper)}
+.wave::before{content:"";position:absolute;left:0;right:0;top:-23px;height:24px;background:inherit;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24'%3E%3Cpath d='M0 24V13Q15 3 30 12T60 12T90 13T120 12V24Z'/%3E%3C/svg%3E") repeat-x;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24'%3E%3Cpath d='M0 24V13Q15 3 30 12T60 12T90 13T120 12V24Z'/%3E%3C/svg%3E") repeat-x}
+h2{font:700 clamp(2rem,5.2vw,4rem)/1.2 var(--sans);max-width:14em}
+.note{font:1rem/1.6 var(--hand);color:var(--tang);display:inline-block;transform:rotate(-2deg)}
+.todo{font:.9rem/1.5 var(--hand);color:var(--tang);border:1.5px dashed var(--tang);border-radius:3px 12px 4px 10px;padding:.2em .7em;display:inline-block;transform:rotate(1deg)}
+
+/* Hero：全屏影片 */
+#hero{height:calc(100svh + 24px);min-height:32rem;padding:0;overflow:hidden;color:#EEF0EE;background:var(--abyss)}
+#hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#hero .shade{position:absolute;inset:0;background:rgba(10,15,22,.52)}
+.logo{position:absolute;left:50%;top:calc(47% - 11px);transform:translate(-50%,-50%);width:min(66vw,48rem);margin:0;font-size:0;line-height:0}
+.logo img{width:100%;height:auto}
+.logo-fallback{display:block;font:400 clamp(3rem,10.5vw,8.5rem)/1.1 var(--hand);white-space:nowrap;text-align:center}
+.scroll{position:absolute;right:max(24px,4vw);bottom:calc(max(24px,5vh) + 24px);display:flex;flex-direction:column;align-items:center;gap:.9rem;color:inherit;text-decoration:none;transition:opacity .5s}
+.scroll span{writing-mode:vertical-rl;font:1rem/1 var(--hand);letter-spacing:.3em}
+.scroll .track{width:1px;height:4rem;background:rgba(238,240,238,.28);position:relative;overflow:hidden}
+.scroll .track::after{content:"";position:absolute;left:-1px;top:-45%;width:3px;height:45%;border-radius:2px;background:var(--tang);animation:slide 1.9s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes slide{to{top:100%}}
+.scroll.gone{opacity:0;pointer-events:none}
+.snd{position:absolute;top:max(20px,4vh);right:max(24px,4vw);width:2.9rem;height:2.9rem;display:grid;place-items:center;padding:0;background:rgba(10,15,22,.25);color:inherit;border:1px solid rgba(238,240,238,.4);border-radius:50%;cursor:pointer;transition:background-color .3s,border-color .3s,color .3s}
+.snd svg{width:1.4rem;height:1.4rem}
+.snd:hover{background:rgba(238,240,238,.15);border-color:var(--tang);color:var(--tang)}
+.snd[aria-pressed=true] .off,.snd[aria-pressed=false] .on{display:none}
+.snd.wait::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--tang);animation:ping 2s ease-out infinite}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(1.7);opacity:0}}
+
+/* 水波漣漪：蓋在開場與宣言上的畫布，平常隱藏，有互動時才淡入 */
+.rip{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .25s}
+.rip.on{opacity:1}
+.rip.wm{top:-23px;height:calc(100% + 23px);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24'%3E%3Cpath d='M0 24V13Q15 3 30 12T60 12T90 13T120 12V24Z'/%3E%3C/svg%3E") repeat-x 0 0/120px 24px,linear-gradient(#000,#000) 0 23px/100% calc(100% - 23px) no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24'%3E%3Cpath d='M0 24V13Q15 3 30 12T60 12T90 13T120 12V24Z'/%3E%3C/svg%3E") repeat-x 0 0/120px 24px,linear-gradient(#000,#000) 0 23px/100% calc(100% - 23px) no-repeat}
+/* 宣言：捲動逐字點亮（外層 400vh，內層 sticky 固定在畫面中央） */
+#manifesto{height:240vh;padding:0;background:var(--abyss);color:#EEF0EE}
+#manifesto .mpin{position:sticky;top:0;height:100vh;display:grid;place-items:center;padding:0 6vw 0 max(64px,9vw)}
+.mimg{position:absolute;left:0;right:0;bottom:0;top:-23px;background:var(--abyss);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24'%3E%3Cpath d='M0 24V13Q15 3 30 12T60 12T90 13T120 12V24Z'/%3E%3C/svg%3E") repeat-x 0 0/120px 24px,linear-gradient(#000,#000) 0 23px/100% calc(100% - 23px) no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24'%3E%3Cpath d='M0 24V13Q15 3 30 12T60 12T90 13T120 12V24Z'/%3E%3C/svg%3E") repeat-x 0 0/120px 24px,linear-gradient(#000,#000) 0 23px/100% calc(100% - 23px) no-repeat}
+.mimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mimg::after{content:"";position:absolute;inset:0;background:rgba(10,15,22,.5)}
+#reveal{position:relative;font:700 clamp(2.2rem,5.2vw,4.8rem)/1.45 var(--sans);max-width:16em;margin:0}
+#reveal .c{opacity:0}
+#manifesto.static{height:auto}
+#manifesto.static .mpin{position:relative;min-height:100vh}
+#manifesto.static .c{opacity:1}
+/* About */
+#about{background:var(--mist)}
+.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:5vw;align-items:center}
+#about{padding-top:min(3vw,2rem);padding-bottom:min(9vw,5.5rem)}
+
+.about-grid p+p{margin-top:1.2em}
+.stamp{display:inline-block;margin-top:2rem;font:1.05rem/1.7 var(--hand);border-bottom:2px wavy var(--cobalt);text-decoration:underline wavy var(--cobalt);text-underline-offset:6px}
+
+.band-logo{display:block;width:min(100%,30rem);height:auto;margin:-1.5rem 0 0}
+.roll-wrap{margin-top:2.4rem}
+.about-grid .todo.band-ph{margin:0}
+/* Music */
+#music{background:var(--cobalt)}
+.tracks{margin-top:3rem;max-width:56rem;margin-left:auto;list-style:none;padding:0}
+.tracks details{border-top:1px solid rgba(220,230,236,.35)}
+.tracks details:last-child{border-bottom:1px solid rgba(220,230,236,.35)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:1.2rem;padding:1.1rem 0;font:700 clamp(1.6rem,4vw,2.8rem)/1.2 var(--sans);transition:padding .3s}
+summary::-webkit-details-marker{display:none}
+summary small{font:1rem var(--hand);opacity:.8;margin-left:auto}
+summary:hover{padding-left:1.2rem}
+details[open] summary{color:var(--tang)}
+.track-body{display:grid;grid-template-columns:150px 1fr;gap:2rem;padding:0 0 2rem}
+.cover{width:150px;aspect-ratio:1;background:var(--deep);transform:rotate(-2.5deg);box-shadow:6px 6px 0 var(--deep)}
+.cover img{width:100%;height:100%;object-fit:cover}
+.link{display:inline-block;margin-top:.4rem;font-weight:500;text-decoration-color:var(--tang);text-underline-offset:5px}
+
+/* 音樂區背景：文字雨 ＋ 中間的半透明深色遮罩（讓內容文字不被干擾，兩側保留較多雨絲） */
+.rain,.veil{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.rain{z-index:0}
+.veil{z-index:1;top:-23px;height:calc(100% + 23px);background:linear-gradient(90deg,rgba(20,28,39,.12) 0,rgba(20,28,39,.58) 24%,rgba(20,28,39,.58) 76%,rgba(20,28,39,.12) 100%);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24'%3E%3Cpath d='M0 24V13Q15 3 30 12T60 12T90 13T120 12V24Z'/%3E%3C/svg%3E") repeat-x 0 0/120px 24px,linear-gradient(#000,#000) 0 23px/100% calc(100% - 23px) no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24'%3E%3Cpath d='M0 24V13Q15 3 30 12T60 12T90 13T120 12V24Z'/%3E%3C/svg%3E") repeat-x 0 0/120px 24px,linear-gradient(#000,#000) 0 23px/100% calc(100% - 23px) no-repeat}
+#music>h2,#music>.deck,#music>.tracks{position:relative;z-index:2}
+/* Interview：檔案櫃 */
+#interview{background:var(--deep)}
+.cab-wrap{--wd:repeating-linear-gradient(90deg,rgba(0,0,0,.10) 0 2px,transparent 2px 9px),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 6px),#4A4139;
+  display:grid;grid-template-columns:minmax(15rem,22rem) minmax(0,1fr);gap:3vw;margin-top:3rem;max-width:100rem}
+.cab{container-type:inline-size;margin-top:3.5rem;padding:4.5cqw;border-radius:2cqw;display:flex;flex-direction:column;gap:3.5cqw;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 2px,transparent 2px 9px),#332C26;box-shadow:inset 0 0 0 .8cqw #26211C,0 2rem 3rem rgba(0,0,0,.3)}
+.slot{flex:1;min-height:30cqw;position:relative;border-radius:1.2cqw;background:#15120F;box-shadow:inset 0 1.2cqw 2cqw rgba(0,0,0,.8);cursor:pointer;opacity:0}
+.slot::after{content:"抽出中";position:absolute;inset:0;display:grid;place-items:center;font:max(12px,3.6cqw) var(--hand);color:var(--mist);opacity:0;transition:opacity .5s .3s}
+.slot.on::after{opacity:.45}
+.dfront{position:absolute;inset:0;border-radius:1.2cqw;background:var(--wd);box-shadow:inset 0 .4cqw 0 rgba(255,255,255,.06),0 .6cqw 1.2cqw rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4cqw 0 3.5cqw;transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .5s}
+.slot:hover .dfront,.slot:focus-visible .dfront{transform:translateX(1cqw)}
+.slot.on .dfront{transform:translateX(16cqw);opacity:0;pointer-events:none}
+.dplate{width:76%;padding:1cqw;border-radius:1cqw;background:linear-gradient(145deg,#b3b7ba,#767c81);box-shadow:0 .5cqw 1cqw rgba(0,0,0,.4)}
+.dplate div{background:#D6D8D2;color:var(--deep);text-align:center;padding:2.6cqw .5cqw}
+.dplate b{display:block;font:700 max(16px,6.6cqw)/1.15 var(--sans)}
+.dhandle{width:30%;height:3.6cqw;border-radius:2cqw;background:linear-gradient(#c3c6c8,#767c80);box-shadow:0 .6cqw 1cqw rgba(0,0,0,.4)}
+.cf-stack{display:grid;padding-top:3.5rem;min-width:0;overflow:hidden}
+.cf-stack>.cf{grid-area:1/1}
+.cf{--card:#E3E4DE;--cl:10;--cw:80;--ch:42;--off:47;--hide:84;--sh:81;--fh:16;--sd:9;--sdt:45;--tg:4;--tgw:24;--tg0:2;--tg1:27;--tg2:2;--tgf:1.6;--qf:2.2;--af:1.8;--tf:1.7;--wf:2.2;--wsf:1.8;--avs:5.4;--pad:2.8;--padx:3.8;container-type:inline-size;width:100%;opacity:0;user-select:none;-webkit-user-select:none}
+.cf[data-off]{visibility:hidden;pointer-events:none}
+.cf-stage{position:relative;height:calc(var(--sh)*1cqw);clip-path:inset(-9cqw -4cqw 0 -4cqw)}
+.cfc{position:absolute;left:calc(var(--cl)*1cqw);top:0;width:calc(var(--cw)*1cqw);height:calc(var(--ch)*1cqw);background:var(--card);color:var(--deep);border-radius:.8cqw;box-shadow:0 .3cqw .8cqw rgba(0,0,0,.25);transition:box-shadow .6s;will-change:transform;cursor:pointer}
+.cfc.on{box-shadow:0 2.2cqw 3.6cqw rgba(0,0,0,.5);cursor:grab;touch-action:none}
+.cfc.on.drag{cursor:grabbing}
+.tag{position:absolute;top:calc(var(--tg)*-.95cqw);width:calc(var(--tgw)*1cqw);height:calc(var(--tg)*1cqw);background:var(--tagc,var(--card));color:var(--deep);border-radius:.8cqw .8cqw 0 0;box-shadow:0 -.15cqw .5cqw rgba(0,0,0,.12);display:flex;align-items:center;padding:0 1.2cqw;font:max(10px,calc(var(--tgf)*1cqw))/1 var(--hand);white-space:nowrap;overflow:hidden}
+.cfc[data-q="1"]{--tagc:#EBD58C}.cfc[data-q="2"]{--tagc:#E9AE9C}.cfc[data-q="3"]{--tagc:#A9C4DC}.cfc[data-q="4"]{--tagc:#B7D0A6}
+.cfc[data-t="0"] .tag{left:calc(var(--tg0)*1cqw)}.cfc[data-t="1"] .tag{left:calc(var(--tg1)*1cqw)}.cfc[data-t="2"] .tag{right:calc(var(--tg2)*1cqw)}
+.cbody{position:absolute;inset:0;padding:calc(var(--pad)*1cqw) calc(var(--padx)*1cqw);display:flex;flex-direction:column;border-radius:.8cqw;
+  background:repeating-linear-gradient(transparent 0 3.4cqw,rgba(32,43,57,.06) 3.4cqw calc(3.4cqw + 1px));background-position:0 6.5cqw}
+.ctop{display:flex;justify-content:space-between;align-items:baseline;font:700 max(11px,calc(var(--tf)*1cqw))/1.2 var(--sans);letter-spacing:.08em;color:var(--cobalt)}
+.ask{font:max(12px,calc(var(--af)*1cqw))/1.5 var(--hand);color:#5C6672;margin-top:.8cqw}
+.quote{font:500 max(14px,calc(var(--qf)*1cqw))/1.75 var(--serif);margin-top:1.3cqw}
+.quote mark{background:rgba(179,139,105,.42);color:inherit;padding:0 .15em;border-radius:.2em}
+.cbody hr{border:0;border-top:1px solid rgba(32,43,57,.25);margin:1.4cqw 0 0}
+.who{display:flex;align-items:center;gap:1.4cqw}
+.av{width:calc(var(--avs)*1cqw);height:calc(var(--avs)*1cqw);min-width:28px;min-height:28px;border-radius:50%;background:var(--cobalt);color:#EEF0EE;display:grid;place-items:center;font:700 max(12px,1.8cqw)/1 var(--sans)}
+.who b{display:block;font:700 max(13px,calc(var(--wf)*1cqw))/1.25 var(--sans)}
+.who small{font:max(11px,calc(var(--wsf)*1cqw))/1.3 var(--hand);color:#5C6672}
+.cf-front{position:absolute;left:0;right:0;bottom:0;height:calc(var(--fh)*1cqw);z-index:30;pointer-events:none;border-radius:0 0 1.2cqw 1.2cqw;background:var(--wd);box-shadow:inset 0 .5cqw 0 rgba(255,255,255,.05)}
+.cf-side{position:absolute;top:calc(var(--sdt)*1cqw);bottom:0;width:calc(var(--sd)*1cqw);z-index:31;pointer-events:none;background:var(--wd)}
+.cf-side.l{left:0;border-radius:1.2cqw 0 0 0;box-shadow:inset -1.2cqw 0 1.6cqw rgba(0,0,0,.4)}
+.cf-side.r{right:0;border-radius:0 1.2cqw 0 0;box-shadow:inset 1.2cqw 0 1.6cqw rgba(0,0,0,.4)}
+.plate{position:absolute;left:50%;top:calc(var(--fh)*.14cqw);width:calc(var(--fh)*1.5cqw);height:calc(var(--fh)*.39cqw);min-height:26px;transform:translateX(-50%);padding:.5cqw;border-radius:.5cqw;background:linear-gradient(145deg,#b3b7ba,#767c81);box-shadow:0 .3cqw .6cqw rgba(0,0,0,.4)}
+.plate span{display:grid;place-items:center;height:100%;background:#D6D8D2;color:var(--deep);font:max(11px,1.6cqw)/1 var(--hand);letter-spacing:.12em}
+.pull{position:absolute;left:50%;bottom:calc(var(--fh)*.125cqw);width:calc(var(--fh)*.94cqw);height:calc(var(--fh)*.15cqw);min-height:8px;transform:translateX(-50%);border-radius:1.2cqw;background:linear-gradient(#c3c6c8,#767c80);box-shadow:0 .5cqw .8cqw rgba(0,0,0,.4)}
+@media(max-width:900px){
+  .cab-wrap{grid-template-columns:1fr}
+  .cab{margin-top:0;flex-direction:row;flex-wrap:wrap}
+  .slot{flex:1 1 40%}
+  /* 小螢幕：卡片放大、字級放大，整個櫃子隨寬度縮放，不再出現橫向捲動 */
+  .cf{--cl:4;--cw:92;--ch:80;--off:88;--hide:130;--sh:126;--fh:24;--sd:6;--sdt:83;--tg:7;--tgw:30;--tg0:3;--tg1:35;--tg2:3;--tgf:3.1;--qf:4.1;--af:3.4;--tf:3;--wf:3.8;--wsf:3.1;--avs:9;--pad:5;--padx:5.5}
+  .cbody{background:repeating-linear-gradient(transparent 0 7cqw,rgba(32,43,57,.06) 7cqw calc(7cqw + 1px));background-position:0 12cqw}
+}
+/* Photo */
+#photo{background:var(--abyss);padding:0}
+.pin{height:100vh;overflow:hidden;display:flex;align-items:center}
+.reel{display:flex;gap:3.2vw;align-items:center;padding:0 8vw 0 max(64px,9vw);will-change:transform}
+.reel figure{flex:none;cursor:zoom-in}
+.reel figure:nth-child(odd){translate:0 -4vh}
+.reel figure:nth-child(even){translate:0 5vh}
+.reel figure:nth-child(3n){rotate:1.2deg}
+.reel figure:nth-child(3n+1){rotate:-1deg}
+.reel .frame{background:var(--deep);height:min(76vh,40rem);display:block}
+.reel .x .frame{width:min(72vw,30rem)}
+.reel img{display:block;height:100%;width:auto;max-width:none}
+.reel .x img{display:none}
+.native .pin{height:auto;overflow-x:auto;padding:3rem 0}
+/* 文字翻滾按鈕 */
+.roll{display:inline-flex;align-items:center;gap:1.4rem;padding:.45rem .45rem .45rem 1.7rem;border-radius:999px;background:var(--deep);color:var(--paper);text-decoration:none;font:500 1.05rem/1 var(--sans);transition:background-color .55s cubic-bezier(.7,0,.2,1),color .55s cubic-bezier(.7,0,.2,1)}
+.rt{display:inline-flex;overflow:hidden;line-height:1.7}
+.rt span{display:inline-block;position:relative;transition:transform .55s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--i)*.035s)}
+.rt span::after{content:attr(data-t);position:absolute;left:0;top:100%}
+.circ{width:2.9rem;height:2.9rem;border-radius:50%;background:var(--tang);color:var(--deep);display:grid;place-items:center;transition:background-color .55s cubic-bezier(.7,0,.2,1),color .55s cubic-bezier(.7,0,.2,1)}
+.circ svg{width:1.15rem;height:1.15rem;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.roll:hover,.roll:focus-visible{background:var(--tang);color:var(--deep)}
+.roll:hover .rt span,.roll:focus-visible .rt span{transform:translateY(-100%)}
+.roll:hover .circ,.roll:focus-visible .circ{background:var(--deep);color:var(--tang)}
+.roll:hover .circ svg,.roll:focus-visible .circ svg{transform:rotate(-45deg)}
+figcaption{font:.95rem/1.6 var(--hand);color:var(--mist);margin-top:.7rem;max-width:18rem}
+dialog{border:0;background:transparent;max-width:92vw;max-height:92vh;color:var(--paper);margin:auto}
+dialog::backdrop{background:rgba(20,28,39,.92)}
+dialog img{max-height:80vh;margin:auto}
+dialog p{font:1rem var(--hand);text-align:center;margin-top:.8rem}
+
+/* Video */
+
+/* Gigs + footer */
+#gigs{background:var(--paper)}
+.gig{display:grid;grid-template-columns:8rem 1fr;gap:2rem;padding:1.4rem 0;border-top:1px solid var(--deep);max-width:50rem}
+.gig b{font:700 2rem/1.1 var(--sans);color:var(--cobalt)}
+.gig h3{font:500 1.25rem/1.5 var(--serif)}
+footer{padding:4rem 6vw 4rem max(64px,9vw);background:var(--deep);color:var(--mist);display:flex;flex-wrap:wrap;gap:2rem 5rem;font-size:.95rem}
+footer h4{font:1rem var(--hand);color:var(--tang);font-weight:400}
+
+
+/* 黑膠唱盤 */
+.deck{margin:2.5rem 0 0;overflow-x:auto;padding-bottom:3rem}
+.wood{container-type:inline-size;position:relative;aspect-ratio:100/42;min-width:720px;max-width:64rem;border-radius:.8rem;--ac:#A8917B;
+ background:repeating-linear-gradient(90deg,rgba(0,0,0,.10) 0 2px,transparent 2px 9px),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 6px),#4A4139;
+ box-shadow:inset 0 0 0 .4rem #2F2924,0 1.2rem 2.4rem rgba(0,0,0,.35);color:#D8D5CE}
+.platter{position:absolute;left:3cqw;top:3cqw;width:36cqw;height:36cqw;border-radius:50%;background:#16181a;box-shadow:0 0 0 .5cqw #6d7377,0 1cqw 2cqw rgba(0,0,0,.45);cursor:pointer}
+.vinyl{position:absolute;inset:1cqw;border-radius:50%;
+ background:conic-gradient(transparent 0 8%,rgba(255,255,255,.05) 9% 10%,transparent 11% 40%,rgba(255,255,255,.06) 41% 42%,transparent 43% 80%,rgba(255,255,255,.04) 81% 82%,transparent 83%),repeating-radial-gradient(circle,#0f1012 0 .25cqw,#1c1e21 .25cqw .38cqw)}
+.shine{position:absolute;inset:1cqw;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+ background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.14) 12%,transparent 17% 50%,rgba(255,255,255,.1) 58%,transparent 64%)}
+.lab{position:absolute;left:50%;top:50%;width:11cqw;height:11cqw;margin:-5.5cqw 0 0 -5.5cqw;border-radius:50%;background:var(--ac);color:#2A241F;display:grid;text-align:center;font-size:max(10px,1.4cqw);line-height:1.25}
+.lab b{align-self:end;padding-bottom:1cqw;font:700 1.1em var(--sans)}
+.lab i{align-self:start;padding-top:1cqw;font:.9em var(--hand)}
+.lab::after{content:"";position:absolute;left:50%;top:50%;width:.9cqw;height:.9cqw;margin:-.45cqw;border-radius:50%;background:#16181a}
+.armrest{position:absolute;left:48.6cqw;top:34cqw;width:2.8cqw;height:5cqw;border-radius:.5cqw;background:#2c2f32}
+.arm{position:absolute;left:50cqw;top:8cqw;width:0;height:0}
+.arm div{position:absolute}
+.arm .rod{left:-.35cqw;top:-3cqw;width:.7cqw;height:34cqw;background:linear-gradient(90deg,#8e9396,#c3c6c8,#7d8285)}
+.arm .cw{left:-1.8cqw;top:-8cqw;width:3.6cqw;height:5.5cqw;border-radius:.6cqw;background:linear-gradient(90deg,#535a5e,#82878b,#4f5559)}
+.arm .head{left:-1.1cqw;top:29.2cqw;width:2.2cqw;height:3.4cqw;border-radius:.4cqw;background:#25282b}
+.arm .pivot{left:-2.2cqw;top:-2.2cqw;width:4.4cqw;height:4.4cqw;border-radius:50%;background:radial-gradient(circle at 40% 35%,#cfd2d4,#72787c);box-shadow:0 .4cqw .8cqw rgba(0,0,0,.4)}
+.info{position:absolute;left:60cqw;right:3.5cqw;top:3.5cqw;bottom:3.5cqw;display:flex;flex-direction:column}
+.np{font:max(10px,1.05cqw)/1 var(--sans);letter-spacing:.14em;color:var(--ac)}
+.info h3{font:700 4.4cqw/1.2 var(--sans);margin-top:.9cqw}
+.time{font:max(12px,1.5cqw)/1.2 var(--hand);margin-top:.5cqw;opacity:.75}
+.eq{display:flex;align-items:flex-end;gap:.7cqw;height:4cqw;margin-top:1.4cqw}
+.eq i{width:1.1cqw;height:100%;background:var(--ac);transform:scaleY(.12);transform-origin:bottom}
+.bar{height:.3cqw;background:rgba(216,213,206,.2);margin-top:1.2cqw}
+.bar div{height:100%;width:0;background:var(--ac)}
+.dock{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end}
+.list{list-style:none;padding:0}
+.list button{background:none;border:0;color:inherit;opacity:.5;font:500 max(13px,2.2cqw)/1.5 var(--sans);cursor:pointer;padding:0;text-align:left}
+.list button[aria-current=true]{opacity:1;color:var(--ac)}
+.play{width:7.5cqw;height:7.5cqw;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#c9ccce,#7a8084);color:#25282b;cursor:pointer;display:grid;place-items:center;box-shadow:0 .5cqw 1cqw rgba(0,0,0,.4)}
+.play svg{width:3cqw;height:3cqw;fill:currentColor}
+
+@media(max-width:760px){
+  .about-grid,.iv,.hero-foot,.track-body{grid-template-columns:1fr}
+  .about-grid>div:first-child{padding-top:0}
+  .pull{margin-left:0}.gig{grid-template-columns:5.5rem 1fr;gap:1rem}
+  .cover{width:110px}
+}
+@media(min-width:901px){.dplate b{font-size:max(22px,10.5cqw)}.dplate div{padding:3.4cqw .5cqw}.dplate{width:84%}}
+@media(prefers-reduced-motion:reduce){.scroll .track::after,.snd.wait::after{animation:none}}
+</style>
+</head>
+<body>
+
+<svg id="line" aria-hidden="true"><path id="linePath" d="M30 0V0"/><circle id="bob" cx="30" cy="0" r="5"/></svg>
+<div id="depth" aria-hidden="true">水面 0 m</div>
+
+<!-- ============ 開場 ============ -->
+<section id="hero">
+  <!-- 影片放 video/hero.mp4；建議 1080p、10–20 秒、可無縫循環、10MB 以內。可加 poster="images/hero-poster.jpg" 當載入前的畫面 -->
+  <video id="heroVid" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="video/hero.mp4" type="video/mp4"></video>
+  <div class="shade"></div>
+  <!-- 手寫 logo 放 images/logo.png（透明背景、淺色字最合適）；找不到檔案時會先顯示文字版 -->
+  <h1 class="logo"><img src="images/logo.png" alt="藍色釣魚竿 Bluerod" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'藍色釣魚竿',className:'logo-fallback'}))"></h1>
+  <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="開啟聲音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="none"/><g class="on"><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></g><g class="off"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></button>
+  <a class="scroll" id="scrollHint" href="#about" aria-label="往下滑看更多"><span>往下滑</span><i class="track"></i></a>
+</section>
+
+<!-- ============ 宣言（全屏圖片＋捲動逐字點亮） ============ -->
+<section id="manifesto">
+  <div class="mpin">
+    <!-- 背景圖放 images/about.jpg（橫幅、1920px 寬以上最佳）；沒有圖時會是純深色底。波浪形直接是圖片的上緣 -->
+    <div class="mimg"><img src="images/about.jpg" alt="" onerror="this.remove()"></div>
+    <h2 id="reveal">用聲音，<br>記錄這片土地每個角落的故事。</h2>
+  </div>
+</section>
+
+<!-- ============ 關於 ============ -->
+<section id="about" class="wave">
+  <div class="about-grid">
+    <div>
+      <!-- 樂團 logo 放 images/band-logo.png（透明背景 PNG 最佳） -->
+      <img class="band-logo" src="images/band-logo.png" alt="藍色釣魚竿 Bluerod logo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'todo band-ph',textContent:'放上樂團 logo：images/band-logo.png'}))">
+    </div>
+    <div>
+      <p>釣魚竿是人、陸地、海洋之間的連結，象徵在島嶼上生活的我們。<p>
+      </p>陸地是人們的家，海洋是島嶼的家，我們透過音樂、透過聲音，記錄這片土地每個角落的故事。</p>
+      <p>藍色，是我們最喜歡的顏色。</p>
+      <div class="roll-wrap"><a class="roll" href="https://streetvoice.com/bluerod2026/" target="_blank" rel="noopener" aria-label="到 StreetVoice 聽我們的歌"><span class="rt" data-roll="到 StreetVoice 聽我們的歌" aria-hidden="true"></span><span class="circ" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 音樂 ============ -->
+<section id="music" class="dark wave">
+  <canvas class="rain" id="rain" aria-hidden="true"></canvas><div class="veil" aria-hidden="true"></div>
+  <h2>聽我們的歌</h2>
+  <div class="deck"><div class="wood" id="wood">
+    <div class="platter" id="platter"><div class="vinyl" id="vinyl"><div class="lab"><b id="labT">作客</b><i>33⅓ RPM</i></div></div><div class="shine"></div></div>
+    <div class="armrest"></div>
+    <div class="arm" id="arm"><div class="cw"></div><div class="rod"></div><div class="head"></div><div class="pivot"></div></div>
+    <div class="info">
+      <span class="np">NOW PLAYING</span>
+      <h3 id="npT">作客</h3>
+      <div class="time"><span id="tCur">0:00</span> / <span id="tDur">3:00</span></div>
+      <div class="eq" id="eq"><i></i><i></i><i></i><i></i></div>
+      <div class="bar"><div id="prog"></div></div>
+      <div class="dock"><ol class="list" id="tl"></ol><button class="play" id="playBtn" aria-label="播放"></button></div>
+    </div>
+  </div></div>
+  <!-- 新增唱片曲目：改下方 script 裡的 T 陣列 -->
+  
+  <div class="tracks">
+    <!-- 新增歌曲：複製整個 <details> 區塊 -->
+    <details open>
+      <summary>作客 <small>作詞、作曲：鍾享叡、吳宥陞</small></summary>
+      <div class="track-body">
+        <div class="cover"><img src="https://akstatic.streetvoice.com/song_covers/bl/ue/bluerod2026/UQ4R6q83sxTSWUkEcLMxFV.jpeg?x-oss-process=image/resize,m_fill,h_300,w_300,limit_0" alt="作客 封面" onerror="this.remove()"></div>
+        <div>
+          <p>一步一步，我們都走在更遠離家的路途。</p>
+          <br>
+          </p>客語曾經都是我們熟悉的語言，伴隨成長卻發覺這個語言不知道從何時開始變得生疏，或許是因為離開了習以為常的環境、離開了熟悉的親人，我們一天一天在學習失語。「作客」的疏離感不僅僅是對於語言、對於文化認同的漸行漸遠，也存在於當熟悉的場景上演在你面前，你聞到熟悉的氣味、聽見熟悉的吆喝，想起在那個小屋發生過的一切，卻只能以更疏遠的角色回到家裡作客，心中難免泛起柑仔一般微微的酸澀。</p>
+          <br>
+          <a class="link" href="https://streetvoice.com/bluerod2026/songs/855206/" target="_blank" rel="noopener">在 StreetVoice 完整收聽</a>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary>震盪 <small>作詞、作曲：鍾享叡、吳宥陞</small></summary>
+      <div class="track-body">
+        <div class="cover"><img src="https://akstatic.streetvoice.com/song_covers/bl/ue/bluerod2026/4xs4m9BnsBgkvRewsPB8ps.jpeg?x-oss-process=image/resize,m_fill,h_300,w_300,limit_0" alt="震盪 封面" onerror="this.remove()"></div>
+        <div>
+          <br>震震有詞、震震清香單槓吊盪盪⋯掌羽毛貓名皮盪盪，有生貓阿鐵盪盪椅背取走(^.^)真正好吃的鐵盪算不算一種真盪，我們在爭鮮吃的蒸盪也是震盪(ﾟoﾟ;;真盪你真盪；蒸盪你真燙；塔滑湯灑湯燙塔本曲一由無盪生忠祥盪張盪毛張彩盪謝宜震盪一同贊助播出 因為想不出介紹詞西一歐覺得金禁仁亡盪了 金禁仁一言不合坦坦蕩蕩劈裏啪啦咻的寫出了震盪的介紹詞<br>
+          <br>
+          <a class="link" href="https://streetvoice.com/bluerod2026/songs/863032/" target="_blank" rel="noopener">在 StreetVoice 完整收聽</a>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary>慢山 Smountble <small>作詞、作曲：鍾享叡、吳宥陞</small></summary>
+      <div class="track-body">
+        <div class="cover"><img src="https://akstatic.streetvoice.com/song_covers/bl/ue/bluerod2026/f2ViyMAHwffWNHPZqwoUUy.jpeg?x-oss-process=image/resize,m_fill,h_300,w_300,limit_0" alt="慢山 封面" onerror="this.remove()"></div>
+        <div>
+          <p>山頂好高又好遠，什麼時候我們才能到達終點呢？人生有好多想達成的目標，總是急著去追尋，推著自己不斷往前，害怕沒有跟上世界的速度，也害怕讓自己失望。於是我們低著頭一直走、一直走，彷彿沒有盡頭，但真的有離遙遠的夢想更近一些嗎？</p>
+          <br>
+          </p>那一天，我們走累了，躺在草地上，閉著眼睛感受這片山林帶來的寧靜，聽著風穿過草地、樹葉，拂過一絲絲聲響，好像時間暫停了……</p>
+          <br>
+          </p>原來山給我的，不只是攻頂的目標，更是每一刻「慢」的當下。</p>
+          <br>
+          <a class="link" href="https://streetvoice.com/bluerod2026/songs/849730/" target="_blank" rel="noopener">在 StreetVoice 完整收聽</a>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary>卡繆（live） <small>作詞、作曲：鍾享叡、吳宥陞</small></summary>
+      <div class="track-body">
+        <div class="cover"><img src="https://akstatic.streetvoice.com/song_covers/bl/ue/bluerod2026/4gvmxAaHR2S9dbSFQ9rJTA.jpeg?x-oss-process=image/resize,m_fill,h_300,w_300,limit_0" alt="卡繆 live 封面" onerror="this.remove()"></div>
+        <div>
+          <p>這是一首快樂的歌？</p>
+          <br>
+          <a class="link" href="https://streetvoice.com/bluerod2026/songs/870908/" target="_blank" rel="noopener">在 StreetVoice 完整收聽</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 訪談 ============ -->
+<section id="interview" class="dark wave">
+  <h2>和我們聊聊</h2>
+  <div class="cab-wrap" id="cab">
+    <div class="cab">
+      <div class="slot" role="button" tabindex="0" aria-label="拉出「關於樂團」抽屜"><div class="dfront"><div class="dplate"><div><b>關於樂團</b></div></div><div class="dhandle"></div></div></div>
+      <div class="slot" role="button" tabindex="0" aria-label="拉出「關於語言」抽屜"><div class="dfront"><div class="dplate"><div><b>關於語言</b></div></div><div class="dhandle"></div></div></div>
+      <div class="slot" role="button" tabindex="0" aria-label="拉出「關於土地」抽屜"><div class="dfront"><div class="dplate"><div><b>關於土地</b></div></div><div class="dhandle"></div></div></div>
+      <div class="slot" role="button" tabindex="0" aria-label="拉出「關於未來」抽屜"><div class="dfront"><div class="dplate"><div><b>關於未來</b></div></div><div class="dhandle"></div></div></div>
+    </div>
+    <div class="cf-stack">
+      <div class="cf" data-off role="region" aria-label="關於樂團">
+        <div class="cf-stage">
+          <article class="cfc" data-t="0" data-q="1"><span class="tag">Q1 樂團介紹</span><div class="cbody">
+            <div class="ctop"><span>Q1 / 4</span><span>關於樂團</span></div>
+            <p class="ask">問：想請樂團向大家自我介紹，並分享名字來由及人員組成。</p>
+            <hr>
+            <p class="quote">藍色是我們最愛的顏色。（但其實不是所有人）咳咳－藍色是我們大部分人喜歡的顏色。</p>
+            <p class="quote">至於釣魚竿……是連結人、土地與海洋的中介，藍色釣魚竿以此期許能夠在創作中展現出更多人與環境之間的情懷。</p>
+            <p class="quote">團員分工：<br><mark>吳宥陞</mark>：主唱、詞曲創作、視覺設計<br><mark>鐘享叡</mark>：電吉他手、製作人、詞曲創作與編曲<br><mark>張采文</mark>：Keyboard 手、母帶、行政<br><mark>張予慧</mark>：木吉他手、錄音、混音、行政。</p>
+          </div></article>
+          <article class="cfc" data-t="1" data-q="2"><span class="tag">Q2 樂團定調</span><div class="cbody">
+            <div class="ctop"><span>Q2 / 4</span><span>關於樂團</span></div>
+            <p class="ask">問：在樂團成立初期，你們是如何決定樂團核心走向、定調的？而這其中，有經歷過什麼樣的摸索嗎？</p>
+            <hr>
+            <p class="quote">以享叡在學期中提出的專案作為起點，這個專案主要是想把聲景融入創作中，並上山創作製作一張小 EP。有了這樣的想法，享叡再召集系上、高中朋友組成藍色釣魚竿。第一個專案完成後發現這樣子去探索土地是一個有趣的方式，於是便以相同的組成朝下一個專案前進。</p>
+          </div></article>
+          <article class="cfc" data-t="2" data-q="3"><span class="tag">Q3 關於學生樂團</span><div class="cbody">
+            <div class="ctop"><span>Q3 / 4</span><span>關於樂團</span></div>
+            <p class="ask">問：身為學生樂團，在兼顧學業與創作的過程中，你們覺得最大的優勢是什麼？又面臨過哪些現實的限制或挑戰？</p>
+            <hr>
+            <p class="quote">優勢第一個想到的是在比賽或表演中會因為年齡而特別被關注，大家會更好奇這群小屁孩到底可以變出什麼花樣，會保持空白的期待去聆聽我們創作。再來是因為大部分成員都就讀音樂相關系別，所學更可以現學現賣、資源觸手可及，所以就學生樂團而言，或許這是一個蠻幸運且讓我們有更多可能的特質。</p>
+            <p class="quote">限制跟挑戰比較是在練團與錄音時間上的安排。礙於樂手與成員們四散各所學校，課表同時空堂的時間很少，常常需要耗費大量時間確認彼此可以的時段；交通成本也很高，通常錄音與練團地點都在北藝大，而北藝大在一個遙遠的地方。</p>
+          </div></article>
+          <article class="cfc" data-t="0" data-q="4"><span class="tag">Q4 現場演出</span><div class="cbody">
+            <div class="ctop"><span>Q4 / 4</span><span>關於樂團</span></div>
+            <p class="ask">問：在參與比賽或現場演出的過程中，是否曾有新的感受、體驗、想法發生？或是一個有趣或難忘的經驗可以和我們分享？</p>
+            <hr>
+            <p class="quote">采文：過去沒有玩過流行音樂的現場，所以比賽算是第一次經驗，也發覺和過去古典樂的演出不太一樣。而比賽《HOT》則讓我發現音樂其實真的很主觀。</p>
+            <p class="quote">宥陞：現場會長出不一樣的東西，無論是樂器或旋律上。比賽中有時會遇到和我們相反的意見，例如覺得曲寫得太花、有些轉音沒必要。但轉音對我來說，是天馬行空想法落地的一種方式，也能說是即興、我的直覺，某部分呈現了最真實的我。收到這樣的評價，也覺得我們沒有百分之百認同，不過也能算是另類的養分。除此之外，參加「臺灣原創流行音樂大獎」後，我們也有幸加入「臺灣客家協會」，遇到許多深耕客語創作的創作者、參加分享會，對創作有不少啟發。</p>
+          </div></article>
+          <div class="cf-side l"></div><div class="cf-side r"></div>
+          <div class="cf-front"><div class="plate"><span>關於樂團</span></div><div class="pull"></div></div>
+        </div>
+      </div>
+      <div class="cf" data-off role="region" aria-label="關於語言">
+        <div class="cf-stage">
+          <article class="cfc" data-t="0" data-q="1"><span class="tag">Q1 本土語言</span><div class="cbody">
+            <div class="ctop"><span>Q1 / 2</span><span>關於語言</span></div>
+            <p class="ask">問：用本土語創作的動機、過程、目前帶來的結果？</p>
+            <hr>
+            <p class="quote">現在回看，母語創作比較像是一種偶然，或是天時地利人和才發生的事。〈作客〉並非預設好 EP 第二首歌要用客語創作，只是到了第二座山，發現很多熟悉的客家元素和小時候記憶裡的元素，像是享叡爸爸帶來的客家菜包、山上行道邊的橘子樹；當然也因為新竹這片土地多是說客家話的人，就這樣不小心催生了〈作客〉。</p>
+            <p class="quote">母語創作帶我們去的地方遠超想像。因為臺灣原創流行音樂大賞，有幸被一些人看見，也認識許多深耕母語創作的創作者，看見他們如何用母語闡述世界、找回自己與土地和語言的關係，也看見藍色釣魚竿成立時想做的事情的影子，原來有這些人走在前面替我們引路。</p>
+            <p class="quote">我們還在尋找、學習怎麼建立自己喜歡的樣子，未來也可能用臺語、原住民語創作，因此現在還不會以客語創作樂團的身份自居。專心用自己的母語創作所有歌曲需要下功夫；〈作客〉是有趣的嘗試，也讓我們發現母語創作上的不足。現階段更傾向把它理解成「這些本來就是我們體內的養分」，等到某些東西在體內成形或適合出場時，就會展現在音樂裡。</p>
+          </div></article>
+          <article class="cfc" data-t="1" data-q="2"><span class="tag">Q2 語言的感受</span><div class="cbody">
+            <div class="ctop"><span>Q2 / 2</span><span>關於語言</span></div>
+            <p class="ask">問：在使用不同的語言創作時，是否會有不同的感受？你們是如何決定一首歌該用哪種語言？未來會想挑戰其他語言創作嗎（例如原住民語）？</p>
+            <hr>
+            <p class="quote">好像可以分成中文跟非中文來說。中文是我們熟悉的語言，創作上可以很自然地書寫，也能第一時間理解歌詞要表達的意思；用非中文創作時則可能會卡一下，得先用習慣的中文說出感覺和故事，再轉譯成其他語言。因為不會第一時間理解歌詞，情緒傳達力可能被削弱，因此可以寫一些原本用中文表達會太強烈的句子，但也會讓人感覺有一層隔閡。</p>
+            <p class="quote">使用的語言本身也代表想表達的意思，因此選擇語言與故事有關。〈慢山〉延續過去〈魚是〉的創作習慣：先哼出旋律，再用習慣的語言填詞；歌曲談的是對未來的想像和現階段的自我探索，所以自然用了中英文。〈作客〉談兒時記憶與客家文化，因此選擇客語創作。</p>
+          </div></article>
+          <div class="cf-side l"></div><div class="cf-side r"></div>
+          <div class="cf-front"><div class="plate"><span>關於語言</span></div><div class="pull"></div></div>
+        </div>
+      </div>
+      <div class="cf" data-off role="region" aria-label="關於土地">
+        <div class="cf-stage">
+          <article class="cfc" data-t="0" data-q="1"><span class="tag">Q1 創作啟發</span><div class="cbody">
+            <div class="ctop"><span>Q1 / 3</span><span>關於土地</span></div>
+            <p class="ask">問：在音樂風格或土地書寫上，有沒有特別啟發你們的人事物，或是對你們影響深遠的音樂人與作品？</p>
+            <hr>
+            <p class="quote">客語創作方面，我們很喜歡邱舒、邱淑蟬，也很想做出如陳建年那樣寬廣感覺的作品。土地書寫的影響則不限於音樂，例如新專案〈漂流〉，就是製作人受到廖鴻基老師《黑潮漂流》影響。這本書描寫不利用任何機械動力、透過黑潮湧動而移動的旅程；閱讀過程中，我們逐漸嚮往這種自由，進而想做出與「大海」有關的作品。</p>
+          </div></article>
+          <article class="cfc" data-t="1" data-q="2"><span class="tag">Q2 共創過程</span><div class="cbody">
+            <div class="ctop"><span>Q2 / 3</span><span>關於土地</span></div>
+            <p class="ask">問：團員們各自來自不同的成長背景、家鄉，那麼在討論「土地」這個主題時，大家是如何彼此交流討論、並轉化成作品的？在共創過程中，有沒有經歷理念碰撞、最終必須做出取捨的時刻？</p>
+            <hr>
+            <p class="quote">以〈作客〉為例，起初那是宥陞的故事，寫小時候、關於離家與回家，並以客語創作；在呈現上，相較於市儈的環境，更有邊陲地帶的感覺。其實連這首歌的歌名，我們都拉扯了許久。</p>
+            <p class="quote">團員有不同想法時，會透過討論彼此說服，直到達成共識。這個過程雖然長，但能讓我們更深入了解作品，也讓分享故事的人梳理思緒，更清楚自己「為何這麼想」。</p>
+            <p class="quote">創作面主要還是宥陞和享叡，采文和予慧通常擔任協助角色，概念像是：「我們一起來聽你的故事，我理解了，那我們一起思考如何能讓這個故事更好地說出來。」最近也有新的企劃和方式，例如上學期的〈上山〉，就是四個人一起爬山、再一起創作。無論講述的是誰的故事，我們都會互相分享、討論，最後成就彼此最有共識的結果。</p>
+          </div></article>
+          <article class="cfc" data-t="2" data-q="3"><span class="tag">Q3 帶來改變</span><div class="cbody">
+            <div class="ctop"><span>Q3 / 3</span><span>關於土地</span></div>
+            <p class="ask">問：透過音樂持續挖掘並唱出土地的故事後，這段創作歷程是否改變了你們看待家鄉、甚至看待自己的方式？在日常生活中帶來了什麼樣的影響？</p>
+            <hr>
+            <p class="quote">宥陞：〈作客〉講述我與外婆的記憶。透過歌曲比文字更容易讓大家共感，對我來說也算完成某種心願，在這個階段給自己一個交代。同時，我也因為創作，逐漸更認真看待土地、生活中的每一件事，甚至這個世界。</p>
+            <p class="quote">享叡：創作是一個了解自己的過程。每一首歌都能反映創作當下的狀態，就像拍立得，紀錄某個瞬間的自己、環境、心情。作為藝術家、音樂家或創作者，不僅能為自己而做，也能為這世界而做，是一種使命感。</p>
+            <p class="quote">采文：以前寫歌是從自己的情感出發，有了樂團後更常以明確主題發展，作品產出的過程也不同。我喜歡並期待這樣的創作模式，能更關注這片土地，甚至想用藝術改變世界。以前覺得創作只是興趣，現在卻變得很有價值。</p>
+            <p class="quote">總結我們的想法：首先是被世界感動，現在變成了使命想改變世界。</p>
+          </div></article>
+          <div class="cf-side l"></div><div class="cf-side r"></div>
+          <div class="cf-front"><div class="plate"><span>關於土地</span></div><div class="pull"></div></div>
+        </div>
+      </div>
+      <div class="cf" data-off role="region" aria-label="關於未來">
+        <div class="cf-stage">
+          <article class="cfc" data-t="0" data-q="1"><span class="tag">Q1 未來的嘗試</span><div class="cbody">
+            <div class="ctop"><span>Q1 / 1</span><span>關於未來</span></div>
+            <p class="ask">問：對於未來，有什麼想嘗試的風格、語言或藝術形式嗎？</p>
+            <hr>
+            <p class="quote">宥陞：想嘗試采文的 oboe（雙簧管），也很想嘗試龐克，雖然目前還有點遠，但想把之前玩過的東西帶到現在。</p>
+            <p class="quote">享叡：目前還在建立風格、打造招牌，好像還不用急著嘗試新的。不過有很多想試試看的方向，例如陳君豪老師把搖滾融入金屬、民謠等風格，讓我受到啟發，也想融入爵士看看。</p>
+            <p class="quote">采文：想嘗試 Bossa Nova。曲風之外，目前我們主要以詞曲創作為主，未來也可以試試看不用「詞」，讓人聲更像是一種樂器，也或許就不會那麼尖銳、明顯、直白。</p>
+          </div></article>
+          <div class="cf-side l"></div><div class="cf-side r"></div>
+          <div class="cf-front"><div class="plate"><span>關於未來</span></div><div class="pull"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 攝影集 ============ -->
+<section id="photo" class="dark wave" aria-label="攝影集">
+  <!-- 照片放進 photos 資料夾（01.jpg、02.jpg…）。新增照片：複製一個 <figure> -->
+  <div class="pin"><div class="reel" id="reel">
+    <figure class="tall"><div class="frame"><img src="photos/01.jpg" alt="攝影集照片 1" onerror="this.closest('figure').classList.add('x')"></div></figure>
+    <figure class="wide"><div class="frame"><img src="photos/02.jpg" alt="攝影集照片 2" onerror="this.closest('figure').classList.add('x')"></div></figure>
+    <figure class="tall"><div class="frame"><img src="photos/03.jpg" alt="攝影集照片 3" onerror="this.closest('figure').classList.add('x')"></div></figure>
+    <figure class="wide"><div class="frame"><img src="photos/04.jpg" alt="攝影集照片 4" onerror="this.closest('figure').classList.add('x')"></div></figure>
+    <figure class="tall"><div class="frame"><img src="photos/05.jpg" alt="攝影集照片 5" onerror="this.closest('figure').classList.add('x')"></div></figure>
+  </div></div>
+</section>
+<dialog id="lb"><img alt=""></dialog>
+
+<!-- ============ 演出 ============ -->
+<section id="gigs" class="wave">
+  <h2>近期演出</h2>
+  <div style="margin-top:3rem">
+    <div class="gig"><b>6/13</b><div><h3>藍色釣魚竿《山的記憶》迷你專場</h3><a class="link" href="https://streetvoice.com/gigs/9309/" target="_blank" rel="noopener">活動頁面</a></div></div>
+    <div class="gig"><b>12/5</b><div><h3>妖山祭・妖霧漫山 Mont. Monster Matsuri・Misty Mountain Mysteria</h3><a class="link" href="https://streetvoice.com/gigs/10387/" target="_blank" rel="noopener">活動頁面</a></div></div>
+  </div>
+</section>
+
+<footer>
+  <div><h4>Contect</h4><a href="https://streetvoice.com/bluerod2026/" target="_blank" rel="noopener">StreetVoice @bluerod2026</a><br><a href="https://www.instagram.com/bluerod_officials" target="_blank" rel="noopener">Instagram @bluerod_officials</a></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+// 魚線與水深
+const path=document.getElementById('linePath'),bob=document.getElementById('bob'),depth=document.getElementById('depth');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(t){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const p=max>0?scrollY/max:0, y=innerHeight*(.12+p*.7);
+  const sway=still?0:Math.sin(t/900)*7;
+  path.setAttribute('d',`M30 0Q${30+sway} ${y/2} 30 ${y}`);
+  bob.setAttribute('cy',y+5);bob.setAttribute('cx',30);
+  const m=Math.round(p*38);
+  depth.textContent=(m<2?'水面 ':'水深 ')+m+' m';
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+
+// 一次只展開一首歌：在點擊當下同一個動作裡關掉別首、打開這首（不等 toggle 事件，避免兩首同時展開的那一格畫面閃一下），
+// 並補償上方收合造成的位移，讓被點的標題停在原地
+(()=>{
+  const all=[...document.querySelectorAll('.tracks details')];
+  all.forEach(d=>{
+    const sm=d.querySelector('summary');
+    sm.addEventListener('click',e=>{
+      e.preventDefault();
+      const top=sm.getBoundingClientRect().top;
+      if(d.open)d.open=false;else all.forEach(o=>{o.open=(o===d)});
+      const dy=sm.getBoundingClientRect().top-top;
+      if(Math.abs(dy)>1)scrollTo({top:scrollY+dy,behavior:'instant'});
+    });
+  });
+})();
+
+// 攝影集燈箱
+const lb=document.getElementById('lb');
+document.querySelectorAll('.reel figure').forEach(f=>f.onclick=()=>{
+  if(f.classList.contains('x'))return;
+  lb.querySelector('img').src=f.querySelector('img').src;
+  lb.showModal();
+});
+lb.onclick=()=>lb.close();
+
+
+// 入口影片：小聲播放（瀏覽器限制：沒互動前無法出聲，第一次點擊/觸碰/按鍵時自動開聲）
+// 聲音會一路延續到唱片區之前，隨著往下滑慢慢淡出，到唱片區才完全安靜
+(()=>{
+  const v=document.getElementById('heroVid'),hint=document.getElementById('scrollHint'),snd=document.getElementById('snd'),music=document.getElementById('music');
+  const VOL=.15,reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;let userMuted=false,endY=1;
+  const label=()=>{const want=!userMuted;snd.setAttribute('aria-pressed',want);snd.classList.toggle('wait',want&&v.muted);snd.setAttribute('aria-label',want?'關閉聲音':'開啟聲音')};
+  // 淡出範圍：從最上面到「唱片區進到畫面一半」
+  const measure=()=>{endY=Math.max(1,music.getBoundingClientRect().top+scrollY-innerHeight*.5)};
+  const level=()=>{const k=Math.min(1,Math.max(0,scrollY/endY));return VOL*(1-k)*(1-k*.3)};
+  const apply=()=>{
+    const lv=level();
+    if(lv<=.002){if(!v.paused)v.pause();return}
+    v.volume=Math.min(1,lv);
+    if(v.paused&&!reduced)v.play().catch(()=>{});
+  };
+  measure();
+  if(reduced){v.removeAttribute('autoplay');v.pause()}
+  else{v.volume=level()||.001;v.muted=false;v.play().then(label).catch(()=>{v.muted=true;v.play().catch(()=>{});label()})}
+  label();
+  const unlock=e=>{
+    if(snd.contains(e.target)||userMuted)return;
+    v.muted=false;apply();label();
+    ['pointerdown','keydown','touchend'].forEach(t=>removeEventListener(t,unlock));
+  };
+  ['pointerdown','keydown','touchend'].forEach(t=>addEventListener(t,unlock));
+  snd.onclick=()=>{if(v.muted){userMuted=false;v.muted=false;apply();v.play().catch(()=>{})}else{userMuted=true;v.muted=true}label()};
+  addEventListener('scroll',()=>{hint.classList.toggle('gone',scrollY>80);if(!reduced)apply()},{passive:true});
+  addEventListener('resize',()=>{measure();if(!reduced)apply()});
+  addEventListener('load',measure);
+})();
+
+// 黑膠唱盤
+(()=>{
+const T=[{t:'作客',src:'audio/zuoke.mp3'},{t:'震盪',src:'audio/zhendang.mp3'},{t:'慢山 Smountble',src:'audio/smountble.mp3'},{t:'卡繆（live）',src:'audio/camus-live.mp3'}];
+const $=id=>document.getElementById(id),arm=$('arm'),vinyl=$('vinyl'),bars=[...document.querySelectorAll('#eq i')],btn=$('playBtn'),tl=$('tl');
+const A0=36,A1=54,au=new Audio();au.preload='metadata';
+let ti=0,pos=0,dur=180,playing=false,demo=true,touched=false,useA=false,swing=false,eqT=0;
+const spin=gsap.to(vinyl,{rotation:'+=360',duration:1.8,ease:'none',repeat:-1});spin.timeScale(0);
+gsap.set(arm,{transformOrigin:'0 0',rotation:0});
+const ICON={play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'};
+const fmt=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+function ui(){$('tCur').textContent=fmt(pos);$('tDur').textContent=fmt(dur);$('prog').style.width=(pos/dur*100)+'%'}
+function labels(){$('labT').textContent=$('npT').textContent=T[ti].t;[...tl.children].forEach((li,i)=>li.firstChild.setAttribute('aria-current',i===ti))}
+T.forEach((x,i)=>{const li=document.createElement('li');li.innerHTML='<button></button>';li.firstChild.textContent=x.t;li.firstChild.onclick=()=>{touched=true;demo=false;select(i,true)};tl.append(li)});
+function start(){
+  playing=true;btn.innerHTML=ICON.pause;btn.setAttribute('aria-label','暫停');
+  gsap.to(spin,{timeScale:1,duration:1.6,ease:'power1.in'});
+  swing=true;gsap.to(arm,{rotation:A0+(A1-A0)*pos/dur,duration:1.2,ease:'power2.inOut',overwrite:true,onComplete:()=>swing=false});
+  if(!demo){au.src=au.src||T[ti].src;au.play().then(()=>{useA=true;$('deckNote').textContent='播放中'}).catch(()=>{useA=false;$('deckNote').textContent='尚未放入音檔，目前為示範播放（音檔放進 audio 資料夾即可）'})}
+}
+function stop(){
+  playing=false;btn.innerHTML=ICON.play;btn.setAttribute('aria-label','播放');au.pause();
+  gsap.to(spin,{timeScale:0,duration:1.4,ease:'power2.out'});
+  swing=true;gsap.to(arm,{rotation:0,duration:1,ease:'power2.inOut',overwrite:true,onComplete:()=>swing=false});
+  gsap.to(bars,{scaleY:.12,duration:.4});
+}
+function select(i,go){ti=i;pos=0;dur=180;useA=false;au.pause();au.removeAttribute('src');au.src=T[i].src;labels();ui();if(go){playing?(stop(),setTimeout(start,250)):start()}}
+function toggle(){touched=true;demo=false;playing?stop():start()}
+btn.onclick=toggle;$('platter').onclick=toggle;
+au.addEventListener('ended',()=>select((ti+1)%T.length,true));
+// 音檔的實際長度：一載入 metadata 就更新（沒有音檔時才用 3:00 的示範長度）
+const realDur=()=>isFinite(au.duration)&&au.duration>0?au.duration:0;
+['loadedmetadata','durationchange'].forEach(ev=>au.addEventListener(ev,()=>{const d=realDur();if(d){dur=d;ui()}}));
+gsap.ticker.add((time,dt)=>{
+  if(!playing)return;
+  if(useA&&!demo){pos=au.currentTime;dur=realDur()||dur}else pos+=dt/1000;
+  if(pos>=dur)select((ti+1)%T.length,true);
+  if(!swing)gsap.set(arm,{rotation:A0+(A1-A0)*pos/dur});
+  if(time-eqT>.11){eqT=time;bars.forEach(b=>gsap.to(b,{scaleY:.2+Math.random()*.8,duration:.1}))}
+  ui();
+});
+// 沒人操作時自動示範
+let seen=false;
+function cycle(){if(touched||!seen)return;start();gsap.delayedCall(6,()=>{if(touched)return;stop();gsap.delayedCall(2.5,cycle)})}
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&!touched&&!playing)cycle();if(!seen&&!touched&&playing)stop()},{threshold:.4}).observe($('wood'));
+btn.innerHTML=ICON.play;select(0,false);
+})();
+
+// 文字翻滾按鈕：每個字包 span
+document.querySelectorAll('[data-roll]').forEach(el=>{
+  [...el.dataset.roll].forEach((ch,i)=>{const t=ch===' '?'\u00a0':ch,sp=document.createElement('span');sp.textContent=t;sp.dataset.t=t;sp.style.setProperty('--i',i);el.append(sp)});
+});
+// 宣言：捲動逐字點亮
+(()=>{
+  const sec=document.getElementById('manifesto'),h=document.getElementById('reveal'),txt=h.textContent.trim();
+  const nodes=[...h.childNodes];h.setAttribute('aria-label',txt);h.textContent='';
+  nodes.forEach(n=>{
+    if(n.nodeType===3)[...n.textContent.trim()].forEach(ch=>{const c=document.createElement('span');c.className='c';c.setAttribute('aria-hidden','true');c.textContent=ch;h.append(c)});
+    else h.append(n);
+  });
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){sec.classList.add('static');return}
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.fromTo(h.querySelectorAll('.c'),{opacity:0},{opacity:1,stagger:.1,duration:.3,ease:'none',scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:true}});
+})();
+// 訪談：檔案櫃（左邊抽屜，右邊拉出的卡片）
+(()=>{
+  gsap.registerPlugin(ScrollTrigger);
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const wrap=document.getElementById('cab'),slots=[...wrap.querySelectorAll('.slot')],cfs=[...wrap.querySelectorAll('.cf')];
+  function viewer(cf){
+    const cards=[...cf.querySelectorAll('.cfc')],n=cards.length;
+    let queue=cards.map((_,i)=>i),ready=false,drag=false,moved=false,u=1,sy=0,dy=0,vy=0,lastY=0,lastT=0;
+    let off=44,hide=78;
+    // 依內容自動撐高：量出這個抽屜裡最長的卡片，把卡片高度與相關版面變數一起加大（單位 cqw）
+    const VARS=['--ch','--off','--hide','--sh','--sdt'];
+    function fit(){
+      const w=cf.clientWidth;if(!w)return;
+      VARS.forEach(v=>cf.style.removeProperty(v));
+      const s=getComputedStyle(cf),g=n=>parseFloat(s.getPropertyValue(n));
+      const ch0=g('--ch'),dOff=g('--off')-ch0,dHide=g('--hide')-ch0,dSh=g('--sh')-ch0,dSdt=g('--sdt')-ch0;
+      let need=ch0;
+      cards.forEach(c=>{
+        const b=c.querySelector('.cbody');
+        c.style.height='auto';b.style.position='relative';b.style.inset='auto';
+        need=Math.max(need,b.offsetHeight/(w/100)+2);
+        c.style.height='';b.style.position='';b.style.inset='';
+      });
+      need=Math.ceil(need*10)/10;
+      if(need<=ch0)return;
+      cf.style.setProperty('--ch',need);cf.style.setProperty('--off',need+dOff);cf.style.setProperty('--hide',need+dHide);
+      cf.style.setProperty('--sh',need+dSh);cf.style.setProperty('--sdt',need+dSdt);
+    }
+    const geo=()=>{fit();u=cf.clientWidth/100;const s=getComputedStyle(cf);off=parseFloat(s.getPropertyValue('--off'))||44;hide=parseFloat(s.getPropertyValue('--hide'))||78};
+    const Y=p=>(off+(p-1)*3.2)*u,TY=p=>p===0?0:Y(p);
+    function place(anim){
+      queue.forEach((ci,p)=>{
+        const c=cards[ci],on=p===0,v={y:TY(p),rotation:on?0:(ci%2?.5:-.5)};
+        c.classList.toggle('on',on);c.tabIndex=on?-1:0;gsap.set(c,{zIndex:on?20:p});
+        anim?gsap.to(c,{...v,duration:.8,ease:'power3.out',overwrite:true}):gsap.set(c,v);
+      });
+    }
+    const next=()=>{queue=[...queue.slice(1),queue[0]];place(true)};
+    const prev=()=>{queue=[queue[n-1],...queue.slice(0,n-1)];place(true)};
+    const select=ci=>{if(ci===queue[0])return;const old=queue[0];queue=[ci,...queue.slice(1).filter(x=>x!==ci),old];place(true)};
+    cards.forEach((c,ci)=>{
+      c.addEventListener('pointerenter',()=>{const p=queue.indexOf(ci);if(ready&&!drag&&p>0)gsap.to(c,{y:TY(p)-1.8*u,duration:.4,ease:'power3.out',overwrite:true})});
+      c.addEventListener('pointerleave',()=>{const p=queue.indexOf(ci);if(ready&&!drag&&p>0)gsap.to(c,{y:TY(p),duration:.5,ease:'power3.out',overwrite:true})});
+      c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(ci)}});
+    });
+    cf.addEventListener('click',e=>{const c=e.target.closest('.cfc');if(!ready||!c||moved)return;select(cards.indexOf(c))});
+    cf.addEventListener('pointerdown',e=>{
+      const c=e.target.closest('.cfc');if(!ready||!c||c!==cards[queue[0]])return;
+      drag=true;moved=false;sy=lastY=e.clientY;lastT=e.timeStamp;vy=0;dy=0;c.setPointerCapture(e.pointerId);c.classList.add('drag');gsap.killTweensOf(c);
+    });
+    cf.addEventListener('pointermove',e=>{
+      if(!drag)return;const c=cards[queue[0]];dy=e.clientY-sy;if(Math.abs(dy)>5)moved=true;
+      const t=e.timeStamp-lastT;if(t>0){vy=.7*vy+.3*((e.clientY-lastY)/t);lastY=e.clientY;lastT=e.timeStamp}
+      gsap.set(c,{y:dy*.55});
+    });
+    const up=()=>{
+      if(!drag)return;drag=false;const c=cards[queue[0]];c.classList.remove('drag');const thr=u*14;
+      if(dy>thr||vy>.9)next();else if(dy<-thr||vy<-.9)prev();else gsap.to(c,{y:0,duration:.8,ease:'power3.out',overwrite:true});
+    };
+    cf.addEventListener('pointerup',up);cf.addEventListener('pointercancel',up);
+    return{
+      show(){cf.removeAttribute('data-off');cf.style.opacity=1;geo();place(false);ready=true},
+      enter(){
+        cf.removeAttribute('data-off');geo();ready=false;place(false);gsap.set(cards,{y:hide*u});
+        gsap.timeline({onComplete:()=>{ready=true;place(true)}})
+          .fromTo(cf,{opacity:0,y:24},{opacity:1,y:0,duration:.5,ease:'power3.out'})
+          .to(queue.map(i=>cards[i]),{y:(i,el)=>Y(queue.indexOf(cards.indexOf(el))),duration:.8,ease:'back.out(1.3)',stagger:.07},'-=.2');
+      },
+      leave(done){
+        ready=false;drag=false;
+        gsap.to(cards,{y:hide*u,duration:.4,ease:'power2.in',stagger:.03,overwrite:true});
+        gsap.to(cf,{opacity:0,duration:.25,delay:.4,onComplete:()=>{cf.setAttribute('data-off','');done&&done()}});
+      },
+      resize(){geo();if(ready)place(false)}
+    };
+  }
+  const V=cfs.map(viewer);let cur=-1,busy=false;
+  function pick(i){
+    if(i===cur||busy)return;busy=true;const old=cur;cur=i;
+    slots.forEach((sl,k)=>sl.classList.toggle('on',k===i));
+    const go=()=>{reduce?V[i].show():V[i].enter();busy=false};
+    old>=0?V[old].leave(go):go();
+  }
+  slots.forEach((sl,i)=>{
+    sl.addEventListener('click',()=>pick(i));
+    sl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i)}});
+  });
+  if(reduce){gsap.set(slots,{opacity:1});pick(0)}
+  else ScrollTrigger.create({trigger:wrap,start:'top 75%',once:true,onEnter:()=>{
+    gsap.to(slots,{opacity:1,y:0,startAt:{y:30},duration:.6,ease:'power3.out',stagger:.1,onComplete:()=>pick(0)});
+  }});
+  addEventListener('resize',()=>V.forEach(v=>v.resize()));
+  // 字體載入完成後文字行數可能改變，重新量一次
+  document.fonts.ready.then(()=>V.forEach(v=>v.resize()));
+  document.fonts.addEventListener('loadingdone',()=>V.forEach(v=>v.resize()));
+})();
+// 攝影集橫向捲動
+(()=>{
+  const reel=document.getElementById('reel'),ph=document.getElementById('photo');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){ph.classList.add('native');return}
+  gsap.registerPlugin(ScrollTrigger);
+  const dist=()=>Math.max(0,reel.scrollWidth-innerWidth);
+  gsap.to(reel,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#photo .pin',start:'top top',end:()=>'+='+dist(),pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true}});
+  // 上方內容高度一變（字體載入、點開歌曲、切換訪談、縮放視窗），就重新計算起點
+  let rt;const re=()=>{clearTimeout(rt);rt=setTimeout(()=>ScrollTrigger.refresh(),150)};
+  const ro=new ResizeObserver(re);
+  ['hero','about','music','interview'].forEach(id=>ro.observe(document.getElementById(id)));
+  document.fonts.ready.then(re);
+  reel.querySelectorAll('img').forEach(i=>{i.addEventListener('load',re);i.addEventListener('error',re)});
+  addEventListener('load',re);
+})();
+
+// 文字雨：音樂區背景，直排歌詞由上往下落（每行 3–5 秒落完），少數幾行用強調色
+(()=>{
+  const sec=document.getElementById('music'),cv=document.getElementById('rain');
+  if(!sec||!cv)return;
+  const ctx=cv.getContext('2d');
+  const LY=`一步一步 走在這一條碎石頭的路
+一幕一幕 熟悉又陌生
+兩步三步 越走越遠離回家的地圖
+亻厓看到亻厓 還細个時節
+屋下種个柑仔樹 打著當結實
+總期待這日 阿婆牽等亻厓个手到市場緊行緊喊
+來作客喔 現摘个柑仔喔
+來作客喔 一斤八十塊
+來作客喔 細人牽等阿婆
+毋使煩惱 毋使愁 無大大个願望
+一步一步 時間走過了相聚後孤獨
+一幕一幕 像煙火一閃而過
+長大了以後 人海中默默地走 在喧鬧的街頭
+嘎早斯聽毋著 阿婆喊等亻厓个名 講早兜仔轉屋
+來作客喔 現摘个柑仔喔
+來作客喔 一斤八十塊
+轉來作客喔 阿婆望等門口
+時間緊走 人乜變老 想念細細个日常
+只能想像 過去个方向
+這下亻厓係麼儕 轉屋嘎像人客
+一步一步 回到熟悉又陌生的小屋
+一字一句 寫下這一段 係客乜係家个記憶
+站在離天空最近的那端
+張開雙手任風陣陣吹來
+遠離了城市 紛擾不斷
+用盡一生追求的還是否存在
+而現實總是 比想像中更艱難
+他逼著我們學會勇敢
+而時間依然 推著我們越走越快
+還有什麼想做 卻沒做完
+卡密歐～快樂就是如此簡單
+卡密歐～放手飛但別飛太快
+這一刻 俯瞰著世界的另一端
+什麼都沒帶 只有空空的腦袋
+噢卡密歐～快樂就是如此簡單
+噢卡密歐～讓煩惱隨著風煙消雲散
+想起從前對音樂的熱愛
+忘了已多久
+沒得到快樂
+嘿 你是誰 我怎麼不認識你
+像夢境 像血液 像腦裡 混亂的情緒
+嘿 你是誰 我怎麼看不清
+像霧裡 像水滴 像冷空氣 模糊了思緒
+
+熟悉的四點
+你躺在病榻面對 夢魘 輾轉 難眠
+找不回曾經
+也幻想翱翔天際 游入 海底 那個你
+在山林中尋找你 想起那回憶
+那裡有奇蹟 是活著的證明
+如今的你 倒臥陰影
+光影在你身上交替
+黑夜和黎明
+哪裡才有白色的自己
+我會 試圖讓你不再墜落
+像你 試圖阻止心痛
+就算 落下一無所有
+還有我陪你 承受脆弱
+
+承受脆弱
+你已經很成熟
+卻總是脆弱
+你在成長的路上
+不斷墜落 失重 迷失自我
+你無力面對這世界對你的期望
+於是起身想著要 突破框架 反抗
+渴望保護你愛的 你所在乎的
+但這世界很大 你很渺小
+每當你鼓起勇氣往前 卻又被擊退
+裝載夢想跟回憶的標題 連同內頁
+一起消失到了九十九樓
+欸你看 你畫的魚缸也在那 被困在裡面
+繞了太多圈
+根本是騙自己的謊言
+總樂觀看待一切
+像活在一場夢裡 迫不及待觸碰世界
+但醒來之後現實總是
+只剩你一個人
+渺小 而無力去面對
+
+拍打著希望 望著前方
+還有多久才能夠到達 遙遠的方向
+著急地等待 等那一刻到來
+翅膀總不停地拍 害怕掉落懸崖
+而夢還是依然 在遠處呼喚
+但我卻一直在 原地徘徊
+
+風默默地承載 雙翅的倦怠
+飄蕩在雲海 世界多久沒放慢
+
+山另一頭的天空
+感覺遼闊
+飛翔要多久
+才不會落空
+拍打著希望 到達了嗎
+想成為的模樣
+
+風輕輕地吹來 穿越過山嵐
+好像聽見呼喚 慢慢靠近的未來
+
+我起起落落飛得並不快
+等時間慢慢地 感受我的存在
+`;
+  // 一句歌詞＝一行雨：每行整句由上往下書寫；用洗牌袋輪流抽，避免連續重複
+  const LINES=LY.split('\n').map(l=>Array.from(l.replace(/\s+/g,''))).filter(a=>a.length>1);
+  let bag=[];const nextLine=()=>{if(!bag.length){bag=LINES.map((_,i)=>i);for(let i=bag.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[bag[i],bag[j]]=[bag[j],bag[i]]}}return LINES[bag.pop()]};
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const MIST='190,197,198',TANG='179,139,105',PAPER='221,224,221';
+  const DUR=[10,16];                       // 每行落完的秒數範圍
+  let W=0,H=0,dpr=1,FS=20,cw=30,rh=24,rows=0,cols=[],vis=false,run=false,last=0;
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  function spawn(c,first){
+    c.s=nextLine();const L=c.L=c.s.length;c.acc=Math.random()<.12;
+    c.v=(rows+L+1)/rnd(DUR[0],DUR[1]);   // 列/秒
+    c.wait=first?rnd(0,3):rnd(0,1.6);
+    c.head=first&&Math.random()<.7?rnd(0,rows+L):-1;
+    if(c.head>=0)c.wait=0;
+  }
+  function build(){
+    const r=sec.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height);
+    if(w<2||h<2)return;
+    const wChanged=w!==W;
+    W=w;H=h;dpr=Math.min(devicePixelRatio||1,1.5);
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    FS=W<600?16:20;cw=FS*1.55;rh=FS*1.2;rows=Math.ceil(H/rh)+1;
+    const n=Math.floor(W/cw);
+    if(wChanged||cols.length!==n){cols=Array.from({length:n},(_,i)=>{const c={x:(i+.5)*cw};spawn(c,true);return c})}
+    if(!run)draw();
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.font=`500 ${FS}px "Noto Serif TC","Songti TC","PingFang TC",serif`;
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    for(const c of cols){
+      if(c.head<0)continue;
+      const hr=Math.floor(c.head);
+      // 第一個字在最上、最後一個字在最下（領頭的亮字是句尾）；往上漸淡
+      for(let k=0;k<c.L;k++){
+        const d=c.L-1-k,row=hr-d;if(row<0||row>=rows)continue;
+        const f=1-d/c.L;let col,a;
+        if(c.acc){col=d===0?PAPER:TANG;a=d===0?.8:.12+.55*f*f}
+        else{col=d===0?PAPER:MIST;a=d===0?.38:.04+.2*f*f}
+        ctx.fillStyle=`rgba(${col},${a})`;
+        ctx.fillText(c.s[k],c.x,row*rh+rh/2);
+      }
+    }
+  }
+  function frame(t){
+    if(!run)return;
+    const dt=Math.min(.1,(t-last)/1000);last=t;
+    for(const c of cols){
+      if(c.wait>0){c.wait-=dt;if(c.wait<=0)c.head=-1;continue}
+      c.head+=c.v*dt;
+      if(c.head-c.L>rows)spawn(c,false);
+    }
+    draw();requestAnimationFrame(frame);
+  }
+  function go(){if(still||run||!vis||document.hidden)return;run=true;last=performance.now();requestAnimationFrame(frame)}
+  function halt(){run=false}
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;vis?go():halt()}).observe(sec);
+  document.addEventListener('visibilitychange',()=>document.hidden?halt():go());
+  new ResizeObserver(build).observe(sec);
+  (document.fonts&&document.fonts.load?document.fonts.load('500 20px "Noto Serif TC"','一步作客'):Promise.resolve()).catch(()=>{}).then(()=>{build()});
+  build();
+})();
+
+// 水波漣漪（開場＋宣言）：低解析度雙高度緩衝區的經典水波演算法，
+// 繪製時依高度梯度偏移取樣底圖像素，產生折射；游標滑過是細小波紋，點擊是大漣漪，沒互動時偶爾自己滴一滴
+(()=>{
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const HL=[206,218,224],SH=[14,22,32],TX=[120,160,190]; // TX：字上的水波高光（偏藍，淺色字上才看得見）
+  // 高光：霧藍白（介於 --paper 與 --mist）；暗部：--abyss
+  const K=.085,STEP=1000/120,DAMP=.988;
+  function makeRipple(sec,mount,drawBase,cls){
+    const cv=document.createElement('canvas');cv.className='rip'+(cls?' '+cls:'');cv.setAttribute('aria-hidden','true');mount(cv);
+    const ctx=cv.getContext('2d',{willReadFrequently:true}),base=document.createElement('canvas'),bctx=base.getContext('2d',{willReadFrequently:true});
+    let W=0,H=0,s=1,rw=0,rh=0,cell=3,gw=0,gh=0,h1,h2,gx,gy,out,out32,xmap,xfr,ymap,yfr,mode='A';
+    let ready=false,dirty=true,visible=false,running=false,quiet=0,acc=0,last=0,mx=0,lx=null,ly=0;
+    new ResizeObserver(()=>{dirty=true}).observe(cv);
+    function init(){
+      const r=cv.getBoundingClientRect();W=r.width;H=r.height;if(W<2||H<2)return false;
+      s=Math.min(1,Math.sqrt(560000/(W*H)));rw=Math.max(2,Math.round(W*s));rh=Math.max(2,Math.round(H*s));
+      cv.width=base.width=rw;cv.height=base.height=rh;out=ctx.createImageData(rw,rh);out32=new Uint32Array(out.data.buffer);
+      cell=Math.max(3,Math.sqrt(W*H/140000));gw=Math.ceil(W/cell)+2;gh=Math.ceil(H/cell)+2;
+      h1=new Float32Array(gw*gh);h2=new Float32Array(gw*gh);gx=new Float32Array(gw*gh);gy=new Float32Array(gw*gh);
+      xmap=new Int32Array(rw);xfr=new Float32Array(rw);ymap=new Int32Array(rh);yfr=new Float32Array(rh);
+      // 輸出像素 → 格點座標（含小數，用來對高度梯度做雙線性內插，折射才平滑）
+      for(let x=0;x<rw;x++){const f=Math.min(gw-2.001,Math.max(1,(x/s)/cell+1));xmap[x]=f|0;xfr[x]=f-(f|0)}
+      for(let y=0;y<rh;y++){const f=Math.min(gh-2.001,Math.max(1,(y/s)/cell+1));ymap[y]=(f|0)*gw;yfr[y]=f-(f|0)}
+      ready=true;dirty=false;return true;
+    }
+    function ensure(){return (ready&&!dirty)||init()}
+    function drop(px,py,rad,str){
+      const cx=(px/cell|0)+1,cy=(py/cell|0)+1;
+      for(let y=-rad;y<=rad;y++)for(let x=-rad;x<=rad;x++){
+        const d=Math.sqrt(x*x+y*y);if(d>rad)continue;
+        const gx=cx+x,gy=cy+y;if(gx<1||gy<1||gx>gw-2||gy>gh-2)continue;
+        const i=gy*gw+gx,v=h1[i]-str*.5*(Math.cos(Math.PI*d/rad)+1);
+        h1[i]=v>2000?2000:v<-2000?-2000:v;
+      }
+    }
+    function step(){
+      const a=h1,b=h2;mx=0;
+      for(let y=1;y<gh-1;y++){let i=y*gw+1;for(let x=1;x<gw-1;x++,i++){
+        const v=((a[i-1]+a[i+1]+a[i-gw]+a[i+gw])*.5-b[i])*DAMP;b[i]=v;
+        if(v>mx)mx=v;else if(-v>mx)mx=-v;
+      }}
+      h1=b;h2=a;
+    }
+    function render(){
+      const g=h1;let src32=null;
+      if(mode==='A'){
+        bctx.setTransform(s,0,0,s,0,0);bctx.clearRect(0,0,W,H);drawBase(bctx,W,H,cv.getBoundingClientRect());
+        try{src32=new Uint32Array(bctx.getImageData(0,0,rw,rh).data.buffer)}catch(e){mode='B'}  // 檔案來自 file:// 等跨來源時讀不到像素 → 改成只畫高光／暗部
+      }
+      if(mode==='B')out32.fill(0);
+      // 先算每個格點的高度梯度，再對輸出像素做雙線性內插
+      for(let y=1;y<gh-1;y++){let i=y*gw+1;for(let x=1;x<gw-1;x++,i++){gx[i]=g[i+1]-g[i-1];gy[i]=g[i+gw]-g[i-gw]}}
+      for(let y=0;y<rh;y++){
+        const row=ymap[y],fy=yfr[y],yo=y*rw;
+        for(let x=0;x<rw;x++){
+          const i=row+xmap[x],fx=xfr[x],p=yo+x,i2=i+gw;
+          const a0=gx[i],a1=gx[i+1],a2=gx[i2],a3=gx[i2+1],b0=gy[i],b1=gy[i+1],b2=gy[i2],b3=gy[i2+1];
+          const dx=(a0+(a1-a0)*fx)*(1-fy)+(a2+(a3-a2)*fx)*fy,dy=(b0+(b1-b0)*fx)*(1-fy)+(b2+(b3-b2)*fx)*fy,e=dx*dx+dy*dy;
+          if(mode==='A'){
+            if(e<.04){out32[p]=src32[p];continue}
+            let sx=Math.round(x+dx*K),sy=Math.round(y+dy*K);sx=sx<0?0:sx>=rw?rw-1:sx;sy=sy<0?0:sy>=rh?rh-1:sy;
+            let c=src32[sy*rw+sx],r=c&255,gg=(c>>8)&255,b=(c>>16)&255,t=(dx+dy)*.0035,lim=.3,hl=HL;
+            // logo／文字是淺色字（底圖已壓暗，不會這麼亮）：折射加倍、著色加重，讓水波明顯「蓋過」字
+            if(r>150&&gg>150&&b>150){
+              sx=Math.round(x+dx*K*2.4);sy=Math.round(y+dy*K*2.4);sx=sx<0?0:sx>=rw?rw-1:sx;sy=sy<0?0:sy>=rh?rh-1:sy;
+              c=src32[sy*rw+sx];r=c&255;gg=(c>>8)&255;b=(c>>16)&255;t*=2.2;lim=.7;hl=TX;
+            }
+            if(t>lim)t=lim;else if(t<-lim)t=-lim;
+            if(t>0){r+=(hl[0]-r)*t;gg+=(hl[1]-gg)*t;b+=(hl[2]-b)*t}else{t=-t;r+=(SH[0]-r)*t;gg+=(SH[1]-gg)*t;b+=(SH[2]-b)*t}
+            out32[p]=0xFF000000|((b|0)<<16)|((gg|0)<<8)|(r|0);
+          }else{
+            if(e<.25)continue;
+            const l=dx+dy;let a=Math.abs(l)*.8;if(a>110)a=110;const c=l>0?HL:SH;
+            out32[p]=((a|0)<<24)|(c[2]<<16)|(c[1]<<8)|c[0];
+          }
+        }
+      }
+      ctx.putImageData(out,0,0);
+    }
+    function frame(t){
+      if(!running)return;
+      acc+=Math.min(100,t-last);last=t;let n=0;
+      while(acc>=STEP&&n<4){step();acc-=STEP;n++}if(n===4)acc=0;
+      render();quiet=mx<4?quiet+1:0;
+      if(quiet>8)stop();else requestAnimationFrame(frame);
+    }
+    function wake(){
+      quiet=0;if(running||!visible||!ensure())return;
+      running=true;last=performance.now();acc=0;cv.classList.add('on');requestAnimationFrame(frame);
+    }
+    function stop(){running=false;cv.classList.remove('on');if(h1){h1.fill(0);h2.fill(0)}}
+    new IntersectionObserver(e=>{visible=e[0].isIntersecting;if(!visible&&running)stop()}).observe(sec);
+    const local=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top,r]};
+    sec.addEventListener('pointermove',e=>{
+      if(!e.isPrimary||!ensure())return;
+      const [x,y,r]=local(e);
+      if(x<0||y<0||x>r.width||y>r.height){lx=null;return}
+      if(lx!==null){
+        const dx=x-lx,dy=y-ly,d=Math.hypot(dx,dy);if(d<3)return;
+        const n=Math.min(10,Math.ceil(d/(cell*2))),str=Math.min(55,12+d*.9);
+        for(let k=1;k<=n;k++)drop(lx+dx*k/n,ly+dy*k/n,2,str);
+        wake();
+      }
+      lx=x;ly=y;
+    },{passive:true});
+    sec.addEventListener('pointerleave',()=>{lx=null});
+    sec.addEventListener('pointerdown',e=>{
+      if(!ensure())return;const [x,y,r]=local(e);
+      if(x<0||y<0||x>r.width||y>r.height)return;
+      drop(x,y,7,320);wake();
+    },{passive:true});
+    (function auto(){setTimeout(()=>{
+      if(visible&&!document.hidden&&ensure()){drop(W*(.12+Math.random()*.76),H*(.15+Math.random()*.7),5,200+Math.random()*120);wake()}
+      auto();
+    },5000+Math.random()*5000)})();
+  }
+
+  // 開場：影片（cover）＋壓暗層＋logo
+  const hero=document.getElementById('hero'),hv=document.getElementById('heroVid');
+  makeRipple(hero,cv=>hero.insertBefore(cv,hero.querySelector('.snd')),(c,W,H,r)=>{
+    if(hv.readyState>=2&&hv.videoWidth){const k=Math.max(W/hv.videoWidth,H/hv.videoHeight),w=hv.videoWidth*k,h=hv.videoHeight*k;c.drawImage(hv,(W-w)/2,(H-h)/2,w,h)}
+    else{c.fillStyle='#141C27';c.fillRect(0,0,W,H)}
+    c.fillStyle='rgba(10,15,22,.52)';c.fillRect(0,0,W,H);
+    const el=hero.querySelector('.logo img,.logo-fallback');if(!el)return;
+    const b=el.getBoundingClientRect();
+    if(el.tagName==='IMG'){if(el.complete&&el.naturalWidth)c.drawImage(el,b.left-r.left,b.top-r.top,b.width,b.height)}
+    else{const cs=getComputedStyle(el);c.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;c.fillStyle=cs.color;c.textAlign='center';c.textBaseline='middle';c.fillText(el.textContent,b.left-r.left+b.width/2,b.top-r.top+b.height/2)}
+  });
+
+  // 宣言：背景圖（cover）＋壓暗層＋逐字點亮的文字（依每個字目前的透明度）
+  const man=document.getElementById('manifesto'),rev=document.getElementById('reveal'),mimg=man.querySelector('.mimg');
+  makeRipple(man,cv=>rev.after(cv),(c,W,H,r)=>{
+    c.fillStyle='#141C27';c.fillRect(0,0,W,H);
+    const im=mimg.querySelector('img');
+    if(im&&im.complete&&im.naturalWidth){const k=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;c.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
+    c.fillStyle='rgba(10,15,22,.5)';c.fillRect(0,0,W,H);
+    const cs=getComputedStyle(rev);c.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;c.textAlign='left';c.textBaseline='middle';
+    rev.querySelectorAll('.c').forEach(el=>{
+      const o=+getComputedStyle(el).opacity;if(o<.01)return;
+      const b=el.getBoundingClientRect();c.fillStyle='rgba(238,240,238,'+o+')';c.fillText(el.textContent,b.left-r.left,b.top-r.top+b.height/2);
+    });
+  },'wm');
+})();
+</script>
+</body>
+</html>
